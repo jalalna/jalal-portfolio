@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import GlassCard from "@/components/GlassCard";
-import { usePortfolioData } from "@/context/PortfolioContext";
+import { usePortfolioData, defaultPortfolioData } from "@/context/PortfolioContext";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./Contact.module.css";
 
@@ -11,7 +11,7 @@ export default function Contact() {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
-  const email = data.contact?.email || "jalal.nabelsi@example.com";
+  const email = data.contact?.email || defaultPortfolioData.contact.email;
   const github = data.contact?.githubUrl || "https://github.com";
   const linkedin = data.contact?.linkedinUrl || "https://linkedin.com";
 

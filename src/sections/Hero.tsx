@@ -12,6 +12,10 @@ export default function Hero() {
   const { t } = useLanguage();
   const { hero } = data;
 
+  // A plain <a> does not get basePath applied automatically
+  const cvUrl = hero.cvUrl || "/cv.pdf";
+  const cvHref = cvUrl.startsWith("/") ? `${process.env.BASE_PATH}${cvUrl}` : cvUrl;
+
   return (
     <section className={styles.hero} id="hero">
       <div className="section-container">
@@ -43,7 +47,7 @@ export default function Hero() {
                 <span className={styles.arrowIcon}>→</span>
               </a>
 
-              <a href={hero.cvUrl || "/cv.pdf"} download className={styles.btnSecondary}>
+              <a href={cvHref} download="Jalal_Alnabelsi_Resume.pdf" className={styles.btnSecondary}>
                 <span>📄</span>
                 <span>{t("hero.cta.cv")}</span>
               </a>

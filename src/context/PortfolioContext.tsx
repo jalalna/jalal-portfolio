@@ -60,11 +60,14 @@ export const defaultPortfolioData: PortfolioContentData = {
   experiences: defaultExperiences,
   courses: defaultCourses,
   contact: {
-    email: "jalal.nabelsi@example.com",
+    email: "jalal.nablsi11@gmail.com",
     githubUrl: "https://github.com",
     linkedinUrl: "https://linkedin.com",
   },
 };
+
+// Old placeholder that is still stored in Firestore
+const PLACEHOLDER_EMAIL = "jalal.nabelsi@example.com";
 
 interface PortfolioContextType {
   data: PortfolioContentData;
@@ -90,6 +93,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       (snapshot) => {
         if (snapshot.exists()) {
           const remoteData = snapshot.data() as PortfolioContentData;
+          const contact = { ...defaultPortfolioData.contact, ...remoteData.contact };
+          if (contact.email === PLACEHOLDER_EMAIL) {
+            contact.email = defaultPortfolioData.contact.email;
+          }
           // Merge with defaults to guarantee all fields exist
           setData({
             hero: { ...defaultPortfolioData.hero, ...remoteData.hero },
@@ -98,7 +105,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
             skills: remoteData.skills || defaultPortfolioData.skills,
             experiences: remoteData.experiences || defaultPortfolioData.experiences,
             courses: remoteData.courses || defaultPortfolioData.courses,
-            contact: { ...defaultPortfolioData.contact, ...remoteData.contact },
+            contact,
           });
           setIsSynced(true);
         } else {

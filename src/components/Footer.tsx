@@ -24,16 +24,6 @@ export default function Footer() {
           <li><a href="#skills" className={styles.link}>{t("nav.skills")}</a></li>
           <li><a href="#projects" className={styles.link}>{t("nav.projects")}</a></li>
           <li><a href="#contact" className={styles.link}>{t("nav.contact")}</a></li>
-          <li>
-            <a
-              href="#/admin"
-              className={styles.link}
-              style={{ color: "var(--accent-emerald)", fontWeight: 600 }}
-              title="Open Portfolio CMS Admin"
-            >
-              🔒 Portfolio CMS
-            </a>
-          </li>
         </ul>
       </div>
     </footer>
